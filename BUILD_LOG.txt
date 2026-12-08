@@ -85,3 +85,30 @@ Literature-collision note (why the bounds are labelled KNOWN, not new):
   three-tier axiom separation, zero-trust certificate engine, machine-checked m=16
   rigidity + C4-free quotient classification, first tripartite twin-coupling theorem,
   and the C5(2^5) + K3(2^3) single-party obstruction.
+
+
+--------------------------------------------------------------------------
+APPENDED 2026-12-08: complete live-kernel axiom partition (additive; the
+13 flagship / 20 jobs / 42 explicit-audit baseline above is unchanged and was
+what tag v1.0.0 was verified against).
+
+Method: enumerate every theorem/lemma in QuantumUPB/*.lean, then
+  lake env lean  with "#print axioms <name>" for all of them
+(not the build cache, not a sample). Probe exit 0, 96/96 classified, 0 missing.
+
+  trust base                                   count   choice-free?
+  [propext, Classical.choice, Quot.sound]         41   no
+  (no axioms at all)                             25   yes
+  [propext, Quot.sound]                          23   yes
+  [propext]                                       7   yes
+  ---------------------------------------------------------------
+  TOTAL                                          96
+  choice-free subtotal                           55   (57.3%)
+  sorryAx / native_decide occurrences             0
+
+The 7 [propext]-only results are the integer-embedding and finite-sum lemmas
+(ofIntK_ne_zero, ofIntK_sub_one, ofIntK_add, ofIntK_mul, sumBelowK_zero,
+sumBelowK_add, sumBelowK_mul_left) - they need neither Quot.sound nor choice.
+
+Correction note: an earlier interim report said "48/96 choice-free" because only
+two buckets were summed; the [propext]-only bucket was omitted. 55/96 is correct.
