@@ -18,12 +18,12 @@ witness yields a theorem over *every* such `K`, in particular ℂ.
 
 ```
 cd lean_project/qup_pkg
-lake build          # → Build completed successfully (18 jobs)
+lake build          # → Build completed successfully (20 jobs)
 ```
 
 Toolchain: `leanprover/lean4:v4.36.0`. No external dependencies.
 
-Final axiom audit (`QuantumUPB/Main.lean`), all 9 flagship theorems:
+Final axiom audit (`QuantumUPB/Main.lean`), all 13 flagship theorems:
 
 ```
 [propext, Classical.choice, Quot.sound]   — no sorryAx, no native_decide
@@ -38,8 +38,9 @@ Final axiom audit (`QuantumUPB/Main.lean`), all 9 flagship theorems:
 | `Tight334.lean` | m=16 rigidity: exact (4,4,7)-regularity + edge-disjoint K₁₆ decomposition + hyperplane bounds |
 | `Tight334b.lean` | saturation ladder: party-1/2 lines ≤3, party-3 lines ≤5, party-3 planes ≤6 |
 | `Tight334c.lean` | 3D cross-product algebra; common-orthogonal-collinearity; C₄-dichotomy (quotient orthogonality graphs are C₄-free) |
-| `ParityBound.lean` | `AnisotropicHermitianField`; Handshaking-Lemma parity strengthening of the lower bound (`2m ≥ Σ d_i d_j + 1`); corollaries m≥24 (3⊗4⊗5), m≥32 (3⊗5⊗6), m≥54 (5⊗6⊗7) |
-| `Main.lean` | unified `gupb_334_m16_structure` + final 9-theorem axiom audit |
+| `ParityBound.lean` | `AnisotropicHermitianField`; handshaking-parity strengthening = the N=3 specialization of Shi et al. Eq. (29) (`2m ≥ Σ d_i d_j + 1`), restated in decidable mod-4 form; corollaries m≥24 (3⊗4⊗5), m≥32 (3⊗5⊗6), m≥54 (5⊗6⊗7) |
+| `Coupling334.lean` | **genuinely tripartite coupling at m=16**: party-1 collinear twins have identical 4-vertex `G₁`-neighbourhoods; are orthogonal on **exactly one** of party 2/3; and have ≥2 (resp. ≥4 under party-2 orthogonality) common party-3 orthogonal neighbours |
+| `Main.lean` | unified `gupb_334_m16_structure` + final 13-theorem axiom audit |
 
 ## Novelty & attribution (checked against literature, 2026-12-08)
 

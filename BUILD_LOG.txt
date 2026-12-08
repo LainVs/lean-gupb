@@ -1,37 +1,87 @@
 QuantumUPB - independent build / audit record
-Rebuilt from scratch (QuantumUPB oleans deleted) on 2026-12-08
+From-scratch rebuild (all QuantumUPB .olean deleted first) on 2026-12-08
 
 Toolchain : leanprover/lean4:v4.36.0
-Command   : lake build   (run in lean_project/qup_pkg, HTTP(S)_PROXY cleared)
+Command   : lake build   (cwd lean_project/qup_pkg, HTTP(S)_PROXY cleared)
 Exit code : 0
-Build completed successfully (18 jobs).
+Build completed successfully (20 jobs).
 Errors    : 0
 Warnings  : 34 (Lean-core deprecations only: if_pos/if_neg -> ite_eq_left/right, unused simp args)
-Mathlib   : 0 dependencies (lake-manifest.json has no packages)
+Mathlib   : 0 dependencies (lake-manifest.json lists no external packages)
+BOM check : all .lean files UTF-8 without BOM (a BOM breaks elaboration)
 
-Axiom audit - 9 flagship theorems (Main.lean):
-  QuantumUPB.tilesUPB_is_bipartiteUPB        [propext, Classical.choice, Quot.sound]
-  QuantumUPB.checkTripartiteGUPB_sound       [propext, Classical.choice, Quot.sound]
-  QuantumUPB.tripartite_gupb_lower_bound     [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_334_ge_16                  [propext, Classical.choice, Quot.sound]
-  QuantumUPB.tripartite_gupb_parity_bound    [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_345_ge_24                  [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_334_m16_structure          [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_334_m16_c4_dichotomy_1     [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_334_m16_c4_dichotomy_2     [propext, Classical.choice, Quot.sound]
+Axiom audit, grouped by module (42 theorem audits total):
 
-Axiom audit - ParityBound.lean:
-  QuantumUPB.tripartite_gupb_parity_bound    [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_345_ge_24                  [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_356_ge_32                  [propext, Classical.choice, Quot.sound]
-  QuantumUPB.gupb_567_ge_54                  [propext, Classical.choice, Quot.sound]
+  [Core.lean] 6 audited declarations
+    QuantumUPB.inner_kron                          [propext, Quot.sound]
+    QuantumUPB.gupb_implies_tripartite_upb         [propext, Classical.choice, Quot.sound]
+    QuantumUPB.checkSpanCert_sound                 [propext, Classical.choice, Quot.sound]
+    QuantumUPB.checkBipartiteUPB_sound             [propext, Classical.choice, Quot.sound]
+    QuantumUPB.checkTripartiteGUPB_sound           [propext, Classical.choice, Quot.sound]
+    QuantumUPB.tilesUPB_is_bipartiteUPB            [propext, Classical.choice, Quot.sound]
 
-sorryAx / native_decide occurrences: 0
+  [LowerBound.lean] 4 audited declarations
+    QuantumUPB.exists_nonzero_orth_of_lt           [propext, Classical.choice, Quot.sound]
+    QuantumUPB.bipartite_orth_count_le             [propext, Classical.choice, Quot.sound]
+    QuantumUPB.tripartite_gupb_lower_bound         [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_ge_16                      [propext, Classical.choice, Quot.sound]
 
-Literature-collision note (why these theorems are labelled KNOWN, not new):
+  [ParityBound.lean] 4 audited declarations
+    QuantumUPB.tripartite_gupb_parity_bound        [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_345_ge_24                      [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_356_ge_32                      [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_567_ge_54                      [propext, Classical.choice, Quot.sound]
+
+  [Tight334.lean] 4 audited declarations
+    QuantumUPB.bipartite_orth_count_le_any         [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_regular                [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_edge_disjoint          [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_hyperplane_bounds      [propext, Classical.choice, Quot.sound]
+
+  [Tight334b.lean] 4 audited declarations
+    QuantumUPB.gupb_334_m16_line1_le_3             [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_line2_le_3             [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_plane3_le_6            [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_line3_le_5             [propext, Classical.choice, Quot.sound]
+
+  [Tight334c.lean] 3 audited declarations
+    QuantumUPB.orth_common_collinear_3             [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_c4_dichotomy_1         [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_c4_dichotomy_2         [propext, Classical.choice, Quot.sound]
+
+  [Coupling334.lean] 4 audited declarations
+    QuantumUPB.gupb_334_m16_twin1_same_g1_neighbors [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_twin1_orth_xor_2_3     [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_twin1_common_g3_ge_4   [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_twin1_common_g3_ge_2   [propext, Classical.choice, Quot.sound]
+
+  [Main.lean] 13 audited declarations
+    QuantumUPB.tilesUPB_is_bipartiteUPB            [propext, Classical.choice, Quot.sound]
+    QuantumUPB.checkTripartiteGUPB_sound           [propext, Classical.choice, Quot.sound]
+    QuantumUPB.tripartite_gupb_lower_bound         [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_ge_16                      [propext, Classical.choice, Quot.sound]
+    QuantumUPB.tripartite_gupb_parity_bound        [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_345_ge_24                      [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_structure              [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_c4_dichotomy_1         [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_c4_dichotomy_2         [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_twin1_same_g1_neighbors [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_twin1_orth_xor_2_3     [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_twin1_common_g3_ge_4   [propext, Classical.choice, Quot.sound]
+    QuantumUPB.gupb_334_m16_twin1_common_g3_ge_2   [propext, Classical.choice, Quot.sound]
+
+sorryAx / native_decide occurrences anywhere: 0
+Static scan (comment-stripped, 138 declarations): 0 sorry, 0 axiom, 0 admit,
+0 native_decide, 0 Mathlib mentions.
+
+Literature-collision note (why the bounds are labelled KNOWN, not new):
   Shi, Bai, Zhang, Zhao, Chiribella, Phys. Rev. Research 5, 033144 (2023),
-  arXiv:2303.02553 - establishes the heterogeneous GUPB lower bound, the
-  handshaking-parity strengthening, and tight-boundary regularity. Verified by
-  reading the arXiv abstract. Our contribution is the pure-kernel Lean 4
-  formalization, the exact axiom separation, the certificate engine, the m=16
-  rigidity classification, and the C5(2^5) + K3(2^3) single-party obstruction.
+  arXiv:2303.02553: bound (2) is the heterogeneous lower bound; Eq. (29) is the
+  N-PARTITE handshaking-parity strengthening k >= (sum_m D/d_m - 1)/(N-1) + 1,
+  proved via the Handshaking Lemma; Sec. VI / Prop. 5 is tight-boundary regularity.
+  Our ParityBound.lean formalizes their Eq. (29) at N=3 in decidable mod-4 form.
+  Evidence: docs/shi2023-eq29-evidence.txt (verbatim excerpt).
+  Contribution claimed here instead: first pure-kernel Lean 4 formalization, exact
+  three-tier axiom separation, zero-trust certificate engine, machine-checked m=16
+  rigidity + C4-free quotient classification, first tripartite twin-coupling theorem,
+  and the C5(2^5) + K3(2^3) single-party obstruction.
