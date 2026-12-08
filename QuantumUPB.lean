@@ -1,4 +1,4 @@
-﻿import QuantumUPB.Core
+import QuantumUPB.Core
 import QuantumUPB.LowerBound
 import QuantumUPB.Tight334
 import QuantumUPB.Tight334b

@@ -71,6 +71,14 @@ private theorem propToBool_eq_false (P : Prop) : propToBool P = false ↔ ¬ P :
     · rfl
     · exfalso; exact hnp ((propToBool_eq_true P).1 h)
 
+private theorem propToBool_congr {P Q : Prop} (h : P ↔ Q) :
+    propToBool P = propToBool Q := by
+  cases hP : propToBool P <;> cases hQ : propToBool Q
+  · rfl
+  · exfalso; exact (propToBool_eq_false P).1 hP (h.2 ((propToBool_eq_true Q).1 hQ))
+  · exfalso; exact (propToBool_eq_false Q).1 hQ (h.1 ((propToBool_eq_true P).1 hP))
+  · rfl
+
 private theorem propToBool_and (P Q : Prop) :
     propToBool (P ∧ Q) = (propToBool P && propToBool Q) := by
   cases hP : propToBool P <;> cases hQ : propToBool Q <;> cases hPQ : propToBool (P ∧ Q)
@@ -201,10 +209,32 @@ private theorem countFinB_disjoint_excl2_le {m : Nat} (u v : Fin m → Bool)
 
 /-! ## 3. Tripartite Twin-Coupling Theorems for `3 ⊗ 3 ⊗ 4` at `m = 16` -/
 
-/-- **Theorem 10 (Twin-Class Tripartite Exclusivity):**
-In any size-16 GUPB in `K³ ⊗ K³ ⊗ K⁴` over an `AnisotropicHermitianField K`,
-any two distinct states `i ≠ j` that are collinear on party 1 are never orthogonal on party 1,
-and must be orthogonal on party 2 or party 3 (and by edge-disjointness, on exactly one). -/
+/-- **Twin-Class Party-1 Shared Neighborhood:**
+Any two states `i, j` collinear on party 1 share the exact same `G₁`-neighborhood,
+consisting of precisely `4` common orthogonal neighbors. -/
+theorem gupb_334_m16_twin1_same_g1_neighbors {B : Fin 16 → ProdState3 K 3 3 4}
+    (hg : IsTripartiteGUPB B) {i j : Fin 16}
+    (hcol : Collinear (B i).v1 (B j).v1) :
+    (∀ k : Fin 16, inner (B k).v1 (B i).v1 = zero ↔ inner (B k).v1 (B j).v1 = zero) ∧
+    countProp (fun k => inner (B k).v1 (B i).v1 = zero ∧ inner (B k).v1 (B j).v1 = zero) = 4 := by
+  have hsame : ∀ k : Fin 16, inner (B k).v1 (B i).v1 = zero ↔ inner (B k).v1 (B j).v1 = zero :=
+    fun k => collinear_same_orth (hg.2.1 j).1 hcol (B k).v1
+  refine ⟨hsame, ?_⟩
+  have hcnt : countProp (fun k => inner (B k).v1 (B i).v1 = zero ∧ inner (B k).v1 (B j).v1 = zero) =
+      orthDeg1 B i := by
+    unfold orthDeg1 countProp
+    apply congrArg countFinB
+    funext k
+    apply propToBool_congr
+    constructor
+    · intro h; exact h.1
+    · intro hi; exact ⟨hi, (hsame k).1 hi⟩
+  rw [hcnt]
+  exact (gupb_334_m16_regular hg i).1
+
+/-- **Twin-Class Tripartite Disjunction:**
+Any two distinct states `i ≠ j` collinear on party 1 are never orthogonal on party 1,
+and must be orthogonal on party 2 or party 3. -/
 theorem gupb_334_m16_twin1_orth_2_or_3 {B : Fin 16 → ProdState3 K 3 3 4}
     (hg : IsTripartiteGUPB B) {i j : Fin 16} (hij : j ≠ i)
     (hcol : Collinear (B i).v1 (B j).v1) :
@@ -215,7 +245,20 @@ theorem gupb_334_m16_twin1_orth_2_or_3 {B : Fin 16 → ProdState3 K 3 3 4}
   · exact Or.inl h2
   · exact Or.inr h3
 
-/-- **Theorem 11 (Tripartite Coupling — Party-2 Edge Forces ≥ 4 Common Party-3 Neighbors):**
+/-- **Twin-Class Tripartite Exclusivity (Exact XOR):**
+Any two distinct states `i ≠ j` collinear on party 1 are orthogonal on **exactly one**
+of party 2 or party 3. -/
+theorem gupb_334_m16_twin1_orth_xor_2_3 {B : Fin 16 → ProdState3 K 3 3 4}
+    (hg : IsTripartiteGUPB B) {i j : Fin 16} (hij : j ≠ i)
+    (hcol : Collinear (B i).v1 (B j).v1) :
+    (inner (B j).v2 (B i).v2 = zero ∧ inner (B j).v3 (B i).v3 ≠ zero) ∨
+    (inner (B j).v2 (B i).v2 ≠ zero ∧ inner (B j).v3 (B i).v3 = zero) := by
+  have hdisj := (gupb_334_m16_edge_disjoint hg hij).2.2
+  rcases gupb_334_m16_twin1_orth_2_or_3 hg hij hcol with h2 | h3
+  · exact Or.inl ⟨h2, fun h3 => hdisj ⟨h2, h3⟩⟩
+  · exact Or.inr ⟨fun h2 => hdisj ⟨h2, h3⟩, h3⟩
+
+/-- **Tripartite Coupling — Party-2 Edge Forces ≥ 4 Common Party-3 Neighbors:**
 In any size-16 GUPB in `K³ ⊗ K³ ⊗ K⁴`, if `i ≠ j` are collinear on party 1 AND orthogonal
 on party 2, then `i` and `j` share at least `4` common orthogonal neighbors on party 3. -/
 theorem gupb_334_m16_twin1_common_g3_ge_4 {B : Fin 16 → ProdState3 K 3 3 4}
@@ -272,9 +315,9 @@ theorem gupb_334_m16_twin1_common_g3_ge_4 {B : Fin 16 → ProdState3 K 3 3 4}
     exact (propToBool_and _ _).symm
   omega
 
-/-- **Theorem 12 (Tripartite Coupling — Party-3 Edge Forces ≥ 2 Common Party-3 Neighbors):**
-In any size-16 GUPB in `K³ ⊗ K³ ⊗ K⁴`, if `i ≠ j` are collinear on party 1 AND orthogonal
-on party 3, then `i` and `j` share at least `2` common orthogonal neighbors on party 3. -/
+/-- **Tripartite Coupling — Unconditional ≥ 2 Common Party-3 Neighbors:**
+In any size-16 GUPB in `K³ ⊗ K³ ⊗ K⁴`, any two states `i, j` collinear on party 1
+unconditionally share at least `2` common orthogonal neighbors on party 3. -/
 theorem gupb_334_m16_twin1_common_g3_ge_2 {B : Fin 16 → ProdState3 K 3 3 4}
     (hg : IsTripartiteGUPB B) {i j : Fin 16} (hij : j ≠ i)
     (hcol : Collinear (B i).v1 (B j).v1) :
@@ -316,6 +359,7 @@ end TripartiteCoupling334
 
 end QuantumUPB
 
-#print axioms QuantumUPB.gupb_334_m16_twin1_orth_2_or_3
+#print axioms QuantumUPB.gupb_334_m16_twin1_same_g1_neighbors
+#print axioms QuantumUPB.gupb_334_m16_twin1_orth_xor_2_3
 #print axioms QuantumUPB.gupb_334_m16_twin1_common_g3_ge_4
 #print axioms QuantumUPB.gupb_334_m16_twin1_common_g3_ge_2

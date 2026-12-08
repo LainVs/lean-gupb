@@ -4,6 +4,7 @@ import QuantumUPB.Tight334
 import QuantumUPB.Tight334b
 import QuantumUPB.Tight334c
 import QuantumUPB.ParityBound
+import QuantumUPB.Coupling334
 
 namespace QuantumUPB
 
@@ -41,3 +42,7 @@ end QuantumUPB
 #print axioms QuantumUPB.gupb_334_m16_structure
 #print axioms QuantumUPB.gupb_334_m16_c4_dichotomy_1
 #print axioms QuantumUPB.gupb_334_m16_c4_dichotomy_2
+#print axioms QuantumUPB.gupb_334_m16_twin1_same_g1_neighbors
+#print axioms QuantumUPB.gupb_334_m16_twin1_orth_xor_2_3
+#print axioms QuantumUPB.gupb_334_m16_twin1_common_g3_ge_4
+#print axioms QuantumUPB.gupb_334_m16_twin1_common_g3_ge_2
