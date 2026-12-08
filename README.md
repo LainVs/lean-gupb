@@ -27,6 +27,23 @@ Final axiom audit (`QuantumUPB/Main.lean`), all 13 flagship theorems:
 
 ```
 [propext, Classical.choice, Quot.sound]   — no sorryAx, no native_decide
+
+### Complete axiom partition (all 96 theorems, live-kernel scan)
+
+Measured via `lake env lean` with `#print axioms` for every declaration (not a sample,
+not the build cache); 96/96 classified.
+
+| trust base | count | choice-free |
+|---|---|---|
+| no axioms at all | 25 | yes |
+| `[propext]` only | 7 | yes |
+| `[propext, Quot.sound]` | 23 | yes |
+| `[propext, Classical.choice, Quot.sound]` | 41 | no |
+
+**55 / 96 (57.3%) declarations are choice-free**; zero `sorryAx`, zero `native_decide`.
+The 25 zero-axiom results include the algebraic core (`hd_add_*`, `hd_mul_*`,
+`ofIntK_*`, `conj_*`) and `inner_self_ne_zero`, the anisotropy step the parity bound uses.
+
 ```
 
 ## Modules
