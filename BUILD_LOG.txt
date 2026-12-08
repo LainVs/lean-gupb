@@ -1,183 +1,37 @@
-⚠ [2/16] Replayed QuantumUPB.Core
-warning: QuantumUPB/Core.lean:344:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+QuantumUPB - independent build / audit record
+Rebuilt from scratch (QuantumUPB oleans deleted) on 2026-12-08
 
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/Core.lean:349:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Toolchain : leanprover/lean4:v4.36.0
+Command   : lake build   (run in lean_project/qup_pkg, HTTP(S)_PROXY cleared)
+Exit code : 0
+Build completed successfully (18 jobs).
+Errors    : 0
+Warnings  : 34 (Lean-core deprecations only: if_pos/if_neg -> ite_eq_left/right, unused simp args)
+Mathlib   : 0 dependencies (lake-manifest.json has no packages)
 
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/Core.lean:381:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Axiom audit - 9 flagship theorems (Main.lean):
+  QuantumUPB.tilesUPB_is_bipartiteUPB        [propext, Classical.choice, Quot.sound]
+  QuantumUPB.checkTripartiteGUPB_sound       [propext, Classical.choice, Quot.sound]
+  QuantumUPB.tripartite_gupb_lower_bound     [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_334_ge_16                  [propext, Classical.choice, Quot.sound]
+  QuantumUPB.tripartite_gupb_parity_bound    [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_345_ge_24                  [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_334_m16_structure          [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_334_m16_c4_dichotomy_1     [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_334_m16_c4_dichotomy_2     [propext, Classical.choice, Quot.sound]
 
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/Core.lean:381:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Axiom audit - ParityBound.lean:
+  QuantumUPB.tripartite_gupb_parity_bound    [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_345_ge_24                  [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_356_ge_32                  [propext, Classical.choice, Quot.sound]
+  QuantumUPB.gupb_567_ge_54                  [propext, Classical.choice, Quot.sound]
 
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/Core.lean:383:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+sorryAx / native_decide occurrences: 0
 
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/Core.lean:383:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/Core.lean:701:17: This simp argument is unused:
-  hbeq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Bool.false_eq_true, ite_false, hjc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: QuantumUPB/Core.lean:701:23: This simp argument is unused:
-  Bool.false_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hbeq, ite_false, hjc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: QuantumUPB/Core.lean:980:0: 'QuantumUPB.inner_kron' depends on axioms: [propext, Quot.sound]
-info: QuantumUPB/Core.lean:981:0: 'QuantumUPB.gupb_implies_tripartite_upb' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Core.lean:982:0: 'QuantumUPB.checkSpanCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Core.lean:983:0: 'QuantumUPB.checkBipartiteUPB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Core.lean:984:0: 'QuantumUPB.checkTripartiteGUPB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Core.lean:985:0: 'QuantumUPB.tilesUPB_is_bipartiteUPB' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4/16] Replayed QuantumUPB.LowerBound
-warning: QuantumUPB/LowerBound.lean:41:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:43:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:43:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:117:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:119:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:120:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:120:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:123:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:123:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:123:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:124:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:124:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:124:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:124:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:130:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:131:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:131:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:273:8: This simp argument is unused:
-  listOfPred
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [i.isLt] at h
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: QuantumUPB/LowerBound.lean:316:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:317:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:329:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:330:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: QuantumUPB/LowerBound.lean:333:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:334:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: QuantumUPB/LowerBound.lean:337:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-info: QuantumUPB/LowerBound.lean:465:0: 'QuantumUPB.exists_nonzero_orth_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/LowerBound.lean:466:0: 'QuantumUPB.bipartite_orth_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/LowerBound.lean:467:0: 'QuantumUPB.tripartite_gupb_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/LowerBound.lean:468:0: 'QuantumUPB.gupb_334_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [6/16] Replayed QuantumUPB.Tight334
-warning: QuantumUPB/Tight334.lean:69:8: This simp argument is unused:
-  filterFin
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [i.isLt] at h
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: QuantumUPB/Tight334.lean:350:0: 'QuantumUPB.bipartite_orth_count_le_any' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334.lean:351:0: 'QuantumUPB.gupb_334_m16_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334.lean:352:0: 'QuantumUPB.gupb_334_m16_edge_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334.lean:353:0: 'QuantumUPB.gupb_334_m16_hyperplane_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8/16] Replayed QuantumUPB.Tight334b
-info: QuantumUPB/Tight334b.lean:269:0: 'QuantumUPB.gupb_334_m16_line1_le_3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334b.lean:270:0: 'QuantumUPB.gupb_334_m16_line2_le_3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334b.lean:271:0: 'QuantumUPB.gupb_334_m16_plane3_le_6' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334b.lean:272:0: 'QuantumUPB.gupb_334_m16_line3_le_5' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [10/16] Replayed QuantumUPB.Tight334c
-info: QuantumUPB/Tight334c.lean:288:0: 'QuantumUPB.orth_common_collinear_3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334c.lean:289:0: 'QuantumUPB.gupb_334_m16_c4_dichotomy_1' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Tight334c.lean:290:0: 'QuantumUPB.gupb_334_m16_c4_dichotomy_2' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [12/16] Replayed QuantumUPB.Main
-info: QuantumUPB/Main.lean:34:0: 'QuantumUPB.tilesUPB_is_bipartiteUPB' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Main.lean:35:0: 'QuantumUPB.checkTripartiteGUPB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Main.lean:36:0: 'QuantumUPB.tripartite_gupb_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Main.lean:37:0: 'QuantumUPB.gupb_334_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Main.lean:38:0: 'QuantumUPB.gupb_334_m16_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Main.lean:39:0: 'QuantumUPB.gupb_334_m16_c4_dichotomy_1' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumUPB/Main.lean:40:0: 'QuantumUPB.gupb_334_m16_c4_dichotomy_2' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (16 jobs).
+Literature-collision note (why these theorems are labelled KNOWN, not new):
+  Shi, Bai, Zhang, Zhao, Chiribella, Phys. Rev. Research 5, 033144 (2023),
+  arXiv:2303.02553 - establishes the heterogeneous GUPB lower bound, the
+  handshaking-parity strengthening, and tight-boundary regularity. Verified by
+  reading the arXiv abstract. Our contribution is the pure-kernel Lean 4
+  formalization, the exact axiom separation, the certificate engine, the m=16
+  rigidity classification, and the C5(2^5) + K3(2^3) single-party obstruction.
