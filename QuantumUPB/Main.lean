@@ -3,6 +3,7 @@ import QuantumUPB.LowerBound
 import QuantumUPB.Tight334
 import QuantumUPB.Tight334b
 import QuantumUPB.Tight334c
+import QuantumUPB.ParityBound
 
 namespace QuantumUPB
 
@@ -35,6 +36,8 @@ end QuantumUPB
 #print axioms QuantumUPB.checkTripartiteGUPB_sound
 #print axioms QuantumUPB.tripartite_gupb_lower_bound
 #print axioms QuantumUPB.gupb_334_ge_16
+#print axioms QuantumUPB.tripartite_gupb_parity_bound
+#print axioms QuantumUPB.gupb_345_ge_24
 #print axioms QuantumUPB.gupb_334_m16_structure
 #print axioms QuantumUPB.gupb_334_m16_c4_dichotomy_1
 #print axioms QuantumUPB.gupb_334_m16_c4_dichotomy_2
