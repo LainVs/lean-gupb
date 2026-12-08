@@ -122,6 +122,9 @@ Over any \texttt{AnisotropicHermitianField} $K$, let $\mathcal{B}$ be a size-$16
 \end{enumerate}
 \end{theorem}
 
+\paragraph{Search Limitations and Open Upper Bound.}
+While Shi et al.~\cite[Eq.~(4)]{GUPB333_2026} establish an upper bound of $23$ for $3 \otimes 3 \otimes 4$ via padding, unguided small-integer random and hill-climbing search in our local harness did not yield a witness with $m \le 22$: across $6{,}742$ hill-climbing trials, $0$ valid candidates were found, and among $107$ pairwise-orthogonal configurations evaluated independently across each bipartition ($1|23$, $2|13$, and $3|12$), $0/107$ passed on any individual cut. Unbiased measurements at $m = 22$ over $\pm 1$ entry pools ($453$ pairwise-orthogonal configurations across two batches) show that the single-side (party-$1$) slice-occupancy cap of $m - 12 = 10$ is reachable (party-$1$ occupancy ranged from $8$ to $17$ with median $13.0$, and $19/224$ satisfied $\le 10$), but satisfying both party-$1$ and party-$2$ caps simultaneously occurs in only $2/453$ ($\approx 0.44\%$) of configurations---and even when both caps hold, the $1|23$ bipartition still fails with a complement rank deficit of $2$ (rank $10$ rather than $12$ needed to span $K^{12}$). Thus the failure stems from two compounded bottlenecks: joint multi-side occupancy constraints shrink the feasible region to sub-percent scale, while remaining candidates still lack sufficient Kronecker-side complement rank. Closing $[16, 23]$ from above therefore calls for structured algebraic or graph-guided constructions rather than unguided small-integer search.
+
 \section{Artifact Summary and Theorem-to-Code Mapping}
 Table~\ref{tab:mapping} maps each paper result to its verified Lean~4 identifier in the \texttt{QuantumUPB} package (Lean~4.36.0, zero Mathlib).
 
