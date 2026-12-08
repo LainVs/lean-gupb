@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Pure-Kernel Formal Verification of Heterogeneous Tripartite Genuinely Unextendible Product Bases in Lean 4}
+\author{[Author Name(s)]}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the first machine-checked formalization of Unextendible Product Bases (UPBs) and Genuinely Unextendible Product Bases (GUPBs) in Lean~4, built entirely on the Lean~4.36.0 core library with zero Mathlib dependencies and zero custom axioms. Our framework abstracts over arbitrary characteristic-zero integral domains with involution (\texttt{HermitianDomain}) and Hermitian fields (\texttt{HermitianField}), encompassing $\mathbb{C}$, $\mathbb{R}$, and $\mathbb{Q}$. We establish three main results: (1)~a zero-trust integer spanning-certificate and branching-tree verifier (\texttt{checkTripartiteGUPB\_sound}), validated on the Bennett~(1999) Tiles UPB in $K^3 \otimes K^3$; (2)~a general heterogeneous tripartite GUPB lower bound $2m \ge d_1 d_2 + d_1 d_3 + d_2 d_3 - 1$ proved via first-principles finite-dimensional Gaussian elimination, which immediately yields $m \ge 16$ for $\mathbb{C}^3 \otimes \mathbb{C}^3 \otimes \mathbb{C}^4$ (strictly improving the naive bipartition bound $m \ge 14$); and (3)~a complete structural rigidity and $C_4$-free quotient classification at the tight boundary $m = 16$ for $3 \otimes 3 \otimes 4$, proving exact $(4,4,7)$-regularity, pairwise edge-disjoint decomposition of $K_{16}$, full subspace saturation bounds, and $C_4$-dichotomy on parties~1 and~2. Finally, we exhibit an explicit real orthogonal realization of $C_5(2^5) \sqcup K_3(2^3)$ in $\mathbb{R}^3$, demonstrating that single-party local bounds alone cannot rule out $m=16$ and that any proof of $m \ge 17$ must exploit tripartite coupling.
+\end{abstract}
+
+\section{Introduction}
+An \emph{Unextendible Product Basis} (UPB) in a multipartite Hilbert space $\mathcal{H} = \mathbb{C}^{d_1} \otimes \dots \otimes \mathbb{C}^{d_N}$ is an incomplete orthonormal set of product states whose orthogonal complement contains no nonzero product state~\cite{Bennett1999,DiVincenzo2003}. A \emph{Genuinely Unextendible Product Basis} (GUPB) strengthens this requirement by demanding that the basis remains unextendible across every bipartition of the $N$ parties.
+
+Recent progress has settled the minimal cardinality of three-qutrit ($\mathbb{C}^3 \otimes \mathbb{C}^3 \otimes \mathbb{C}^3$) GUPBs at $m = 14$: Demianowicz~\cite{Demianowicz2026} ruled out $m = 13$ via orthogonality-graph rigidity, and an explicit size-$14$ construction was subsequently obtained~\cite{GUPB333_2026}. However, the minimal cardinality of GUPBs in heterogeneous tripartite systems---starting with the smallest asymmetric space $\mathbb{C}^3 \otimes \mathbb{C}^3 \otimes \mathbb{C}^4$---was open. Combining our general lower bound ($m \ge 16$) with the padding construction of Shi et al.~\cite[Eq.~(4)]{GUPB333_2026}, which embeds a size-$14$ three-qutrit GUPB into $U = \mathrm{span}\{0,1,2\}^{\otimes 3}$ and appends the $d_1 d_2 d_3 - 27$ computational basis states of $U^\perp$ to achieve cardinality $14 + (d_1 d_2 d_3 - 27) = d_1 d_2 d_3 - 13$, narrows the minimal GUPB cardinality in $\mathbb{C}^3 \otimes \mathbb{C}^3 \otimes \mathbb{C}^4$ to the interval $[16, 23]$. Moreover, to the best of our knowledge, no formalization of UPBs or GUPBs exists in Lean~4.
+
+In this work, we construct a self-contained, pure-kernel Lean~4.36.0 formalization (\texttt{QuantumUPB}) with zero external dependencies. Every flagship theorem is audited with \texttt{\#print axioms} and depends solely on Lean's standard logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with no \texttt{sorryAx} and no \texttt{native\_decide}.
+
+\section{Formal Framework and Zero-Trust Certificate Engine}
+To ensure our theorems apply simultaneously to $\mathbb{C}$, $\mathbb{R}$, $\mathbb{Q}$, and exact integer constructions without importing Mathlib's real/complex analysis stack, we introduce two lightweight algebraic typeclasses in \texttt{QuantumUPB/Core.lean} and \texttt{QuantumUPB/LowerBound.lean}:
+\begin{itemize}
+    \item \texttt{HermitianDomain K}: a characteristic-zero commutative integral domain equipped with an involutive ring automorphism $\mathrm{conj} : K \to K$, defining the sesquilinear inner product $\langle u, v \rangle = \sum_j \overline{u_j} v_j$ and the Kronecker product \texttt{kron}.
+    \item \texttt{HermitianField K}: extends \texttt{HermitianDomain K} with multiplicative inverses for nonzero elements.
+\end{itemize}
+
+For constructive existence proofs, we implement a zero-trust integer certificate checker. A \texttt{SpanCert d m} stores a nonzero determinant $\Delta \in \mathbb{Z}$ and integer linear combinations verifying that a subset of $d$ vectors spans $K^d$. An \texttt{UnextTree dA dB m} encodes a branching proof tree over the disjunction $\langle a_i, x \rangle = 0 \lor \langle b_i, y \rangle = 0$ for each bipartition.
+
+\begin{theorem}[Soundness of the Tripartite GUPB Verifier; \texttt{checkTripartiteGUPB\_sound}]
+Let $K$ be any \texttt{HermitianDomain}. If the Boolean kernel checker \texttt{checkTripartiteGUPB} accepts integer vectors $(v_1, v_2, v_3)$ and three certificate trees $(t_1, t_2, t_3)$, then the lifted product states form a tripartite GUPB in $K^{d_1} \otimes K^{d_2} \otimes K^{d_3}$.
+\end{theorem}
+
+\begin{theorem}[Kernel Regression: Bennett 1999 Tiles UPB; \texttt{tilesUPB\_is\_bipartiteUPB}]
+For every \texttt{HermitianDomain} $K$, the lifted $5$-state Tiles basis is a bipartite UPB in $K^3 \otimes K^3$, certified purely by kernel reduction (\texttt{by decide}) of \texttt{checkBipartiteUPB}.
+\end{theorem}
+
+Notably, this branching-tree and determinant-certificate architecture directly formalizes the subset-rank unextendibility criterion used in both Bennett et al.~\cite{Bennett1999} and Shi et al.~\cite[Lemma~1]{GUPB333_2026} (requiring that for every subset $J$, either $\{x_j : j \in J\}$ or $\{y_j : j \notin J\}$ has full rank) into a machine-checkable constructive kernel proof.
+
+\section{Heterogeneous Tripartite GUPB Lower Bound}
+For a tripartite GUPB of size $m$ in $K^{d_1} \otimes K^{d_2} \otimes K^{d_3}$, the naive Alon--Lov\'asz bipartition bound gives $m \ge \max(d_1 + d_2 d_3 - 1, d_2 + d_1 d_3 - 1, d_3 + d_1 d_2 - 1)$, which yields only $m \ge 14$ for $3 \otimes 3 \otimes 4$. By formalizing one-step Gaussian elimination from scratch (\texttt{exists\_nonzero\_orth\_of\_lt}: any $k < d$ vectors in $K^d$ admit a nonzero orthogonal vector), we establish a strictly stronger coupled degree bound.
+
+\begin{theorem}[Heterogeneous Tripartite Lower Bound; \texttt{tripartite\_gupb\_lower\_bound}]
+Let $K$ be any \texttt{HermitianField} and let $\mathcal{B}$ be a tripartite GUPB of size $m > 0$ in $K^{d_1} \otimes K^{d_2} \otimes K^{d_3}$. Then
+\[2m \ge d_1 d_2 + d_1 d_3 + d_2 d_3 - 1.\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Fix any state $i_0$. In the bipartition $1\vert{}23$, the non-orthogonal states to $v_{i_0}^{(1)}$ must span $K^{d_2 d_3}$ (otherwise Gaussian elimination produces a nonzero $y \in K^{d_2 d_3}$ orthogonal to all of them, yielding $v_{i_0}^{(1)} \otimes y \in \mathcal{B}^\perp$). Hence $\deg_{G_1}(i_0) \le m - d_2 d_3$, and analogously $\deg_{G_2}(i_0) \le m - d_1 d_3$ and $\deg_{G_3}(i_0) \le m - d_1 d_2$. Since pairwise orthogonality requires $G_1 \cup G_2 \cup G_3 = K_m$, summing degrees gives $m - 1 \le 3m - (d_1 d_2 + d_1 d_3 + d_2 d_3)$.
+\end{proof}
+
+\begin{corollary}[\texttt{gupb\_334\_ge\_16}, \texttt{gupb\_333\_ge\_13}, \texttt{gupb\_344\_ge\_20}, \texttt{gupb\_444\_ge\_24}]
+Over any \texttt{HermitianField} $K$ (in particular $\mathbb{C}$), any tripartite GUPB satisfies $m \ge 16$ in $3 \otimes 3 \otimes 4$, $m \ge 13$ in $3 \otimes 3 \otimes 3$, $m \ge 20$ in $3 \otimes 4 \otimes 4$, and $m \ge 24$ in $4 \otimes 4 \otimes 4$.
+\end{corollary}
+
+\section{Structural Rigidity at the Tight Boundary $m = 16$ for $3 \otimes 3 \otimes 4$}
+At $m = 16$ in $3 \otimes 3 \otimes 4$, the inequality $2m \ge 32$ holds with zero slack ($4 + 4 + 7 = 15 = m - 1$). To count orthogonality sets over an abstract field $K$ where equality is not computably decidable, we replace \texttt{decide} with a classical \texttt{Prop}-level indicator \texttt{propToBool} backed by \texttt{Classical.propDecidable} and define \texttt{countProp}.
+
+\begin{theorem}[Tight Boundary Rigidity; \texttt{gupb\_334\_m16\_structure}]
+In any size-$16$ GUPB $\mathcal{B}$ in $K^3 \otimes K^3 \otimes K^4$:
+\begin{enumerate}
+    \item \emph{Exact $(4,4,7)$-regularity}: every state $i$ has orthogonality degrees $(4, 4, 7)$ on parties $(1, 2, 3)$.
+    \item \emph{Strict edge-disjointness}: no two distinct states are orthogonal on more than one party; $G_1, G_2, G_3$ partition $E(K_{16})$.
+    \item \emph{Subspace saturation hierarchy}: every 2D plane in $K^3$ contains at most $4$ vectors of party~1 (or~2), and every 1D line contains at most $3$; every 3D hyperplane in $K^4$ contains at most $7$ vectors of party~3, every 2D plane at most $6$, and every 1D line at most $5$.
+\end{enumerate}
+\end{theorem}
+
+By formalizing 3D cross-product algebra over \texttt{HermitianField K} (\texttt{orth\_common\_collinear\_3}), we further classify the local cycle structure of $G_1$ and $G_2$.
+
+\begin{theorem}[$C_4$-Dichotomy; \texttt{gupb\_334\_m16\_c4\_dichotomy\_1/2}]
+In any size-$16$ GUPB in $K^3 \otimes K^3 \otimes K^4$, every $4$-cycle $a - b - c - d - a$ in $G_1$ (resp.\ $G_2$) satisfies $a \parallel c$ or $b \parallel d$. Consequently, the quotient orthogonality graph modulo collinearity is strictly $C_4$-free, with vertex weights in $\{1,2,3\}$ summing to $16$ and weighted degree identically $4$.
+\end{theorem}
+
+\section{Single-Party Obstruction and Open Frontier}
+A natural question is whether Theorems~4 and~5 already force a contradiction at $m = 16$ on party~1 alone. We show that they do not.
+
+\begin{proposition}[Single-Party Realizability Obstruction]
+There exists a $16$-vector family in $\mathbb{R}^3 \subset \mathbb{C}^3$ whose orthogonality graph is $G_1 \cong C_5(2^5) \sqcup K_3(2^3)$ (the blow-up of $C_5 \sqcup K_3$ with weight $2$ at every vertex), satisfying $4$-regularity, every 1D line containing at most $2 \le 3$ vectors, every 2D plane containing at most $4$ vectors, and $C_4$-freeness of the quotient graph.
+\end{proposition}
+
+\begin{proof}
+Take the $5$-cycle orthogonal representation $u_k = (\cos(4\pi k/5), \sin(4\pi k/5), z) \in \mathbb{R}^3$ ($k \in \mathbb{Z}_5$) with $z = \sqrt{-\cos(4\pi/5)} = \sqrt{(1+\sqrt{5})/4}$, where $u_k \cdot u_{k\pm 1} = 0$ and $u_k \cdot u_{k\pm 2} = \sqrt{5}/2 \ne 0$. Duplicate each $u_k$ twice to obtain $10$ vectors realizing $C_5(2^5)$. Independently, take an orthonormal basis $\{e_1, e_2, e_3\}$ of $\mathbb{R}^3$ and duplicate each twice to obtain $6$ vectors realizing $K_3(2^3)$. Applying a generic rotation $R \in SO(3)$ to $\{e_1, e_2, e_3\}$ ensures that no $3$ of the $8$ lines are coplanar (since the $5$ lines of $C_5$ lie on a non-degenerate circular cone and $\{e_1,e_2,e_3\}$ are linearly independent). Thus every 2D plane intersects at most $2$ of the $8$ lines, containing at most $4$ vectors.
+\end{proof}
+
+Hence, resolving whether the true minimal GUPB cardinality in $\mathbb{C}^3 \otimes \mathbb{C}^3 \otimes \mathbb{C}^4$ is $16$ or $\ge 17$ genuinely requires tripartite coupling across $(G_1, G_2, G_3)$.
+
+\section{Artifact Summary and Theorem-to-Code Mapping}
+Table~\ref{tab:mapping} maps each paper result to its verified Lean~4 identifier in the \texttt{QuantumUPB} package (Lean~4.36.0, zero Mathlib).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Identifier} & \textbf{Module} \\
+\midrule
+Theorem~1 (Verifier soundness) & \texttt{checkTripartiteGUPB\_sound} & \texttt{Core.lean} \\
+Theorem~2 (Tiles UPB) & \texttt{tilesUPB\_is\_bipartiteUPB} & \texttt{Core.lean} \\
+Theorem~3 (Lower bound) & \texttt{tripartite\_gupb\_lower\_bound} & \texttt{LowerBound.lean} \\
+Corollary~3.1 ($3\otimes 3\otimes 4 \Rightarrow m \ge 16$) & \texttt{gupb\_334\_ge\_16} & \texttt{LowerBound.lean} \\
+Theorem~4 ($m=16$ rigidity) & \texttt{gupb\_334\_m16\_structure} & \texttt{Main.lean} \\
+Theorem~5 ($C_4$-dichotomy) & \texttt{gupb\_334\_m16\_c4\_dichotomy\_1/2} & \texttt{Tight334c.lean} \\
+\bottomrule
+\end{tabular}
+\caption{Mapping between mathematical results and machine-checked Lean~4 theorems.}
+\label{tab:mapping}
+\end{table}
+
+\section*{Acknowledgments and AI Disclosure}
+The proof architecture, the pure-kernel Lean~4 formalization (\texttt{QuantumUPB}), and the initial draft of this manuscript were developed in collaboration with Gemini, a large language model. In accordance with academic publishing guidelines, the human author assumes full responsibility for the mathematical validity, literature verification, and integrity of this work. All Lean~4 modules were independently compiled from scratch by the author on Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (\texttt{lake build}, 16~jobs, exit code~0). Every flagship theorem was audited via \texttt{\#print axioms} to confirm reliance solely on Lean's standard logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with no \texttt{sorryAx} and no \texttt{native\_decide}.
+
+\begin{thebibliography}{9}
+\bibitem{Bennett1999}
+C.~H. Bennett et al., \emph{Unextendible product bases and bound entanglement}, Phys.\ Rev.\ Lett.\ \textbf{82}, 5385 (1999).
+
+\bibitem{DiVincenzo2003}
+D.~P. DiVincenzo et al., \emph{Unextendible product bases, uncompletable product bases and bound entanglement}, Commun.\ Math.\ Phys.\ \textbf{238}, 379--410 (2003).
+
+\bibitem{Demianowicz2026}
+M.~Demianowicz, \emph{Nonexistence of size-13 genuinely unextendible product bases in $\mathbb{C}^3 \otimes \mathbb{C}^3 \otimes \mathbb{C}^3$}, Quantum Inf.\ Process.\ \textbf{25}, 67 (2026), arXiv:2509.26135.
+
+\bibitem{GUPB333_2026}
+F.~Shi, G.~Bai, X.~Zhang, Q.~Zhao, and L.~Li, \emph{A Minimum-Cardinality Genuinely Unextendible Product Basis in Three Qutrits}, arXiv:2608.12785 (2026).
+\end{thebibliography}
+
+\end{document}

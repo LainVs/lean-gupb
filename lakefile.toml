@@ -1,0 +1,6 @@
+name = "qup_pkg"
+version = "0.1.0"
+defaultTargets = ["QuantumUPB"]
+
+[[lean_lib]]
+name = "QuantumUPB"
